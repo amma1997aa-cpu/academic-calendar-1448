@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التقويم الدراسي التفاعلي ١٤٤٨ / ١٤٤٩هـ</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- خط Tajawal و Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* متغيرات الألوان حسب القالب المختار */
+        :root {
+            --brand-primary: #1d788b;
+            --brand-dark: #145a69;
+            --brand-accent: #10b981;
+            --header-border: #1d788b;
+        }
+        html[data-theme="moe"] {
+            --brand-primary: #15573d;
+            --brand-dark: #0e3d2b;
+            --brand-accent: #c59b27;
+            --header-border: #c59b27;
+        }
+        html[data-theme="dark"] {
+            --brand-primary: #0f766e;
+            --brand-dark: #115e59;
+            --brand-accent: #10b981;
+            --header-border: #14b8a6;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        /* خلفيات القالب الأخضر الرسمي لوزارة التعليم */
+        html[data-theme="moe"] body {
+            background-color: #f3f7f5;
+        }
+        html[data-theme="moe"] header {
+            background: linear-gradient(to left, #15573d, #0e3d2b);
+            color: #ffffff;
+            border-bottom: 3px solid #c59b27;
+        }
+        html[data-theme="moe"] .moe-brand-text {
+            color: #ffffff !important;
+        }
+        html[data-theme="moe"] .moe-subtle-bg {
+            background-color: rgba(255, 255, 255, 0.12) !important;
+            border-color: rgba(197, 155, 39, 0.5) !important;
+            color: #ffffff !important;
+        }
+
+        /* تأثير الإضاءة الخضراء لليوم الحالي */
+        @keyframes greenGlow {
+            0%, 100% {
+                background-color: rgba(16, 185, 129, 0.22);
+                box-shadow: inset 0 0 0 2px #10b981, 0 0 10px rgba(16, 185, 129, 0.45);
+            }
+            50% {
+                background-color: rgba(16, 185, 129, 0.42);
+                box-shadow: inset 0 0 0 2px #059669, 0 0 16px rgba(16, 185, 129, 0.8);
+            }
+        }
+        .today-glow-row {
+            animation: greenGlow 2s infinite ease-in-out;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* وميض تحديد اليوم أو الأسبوع عند الانتقال */
+        @keyframes highlightPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.015); box-shadow: 0 0 0 3px #0ea5e9; }
+        }
+        .flash-highlight {
+            animation: highlightPulse 0.7s ease-in-out 2;
+        }
+
+        /* وضع العرض المدمج (الجوال) داخل شاشة الكمبيوتر */
+        body.mobile-view-mode #pageContainer {
+            max-width: 440px !important;
+            margin: 0 auto !important;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.15);
+            border-left: 1px solid rgba(148, 163, 184, 0.3);
+            border-right: 1px solid rgba(148, 163, 184, 0.3);
+            min-height: 100vh;
+            text-align: center;
+        }
+        /* تمركز عناصر الرأس وشريط التحكم والفوتر في الوسط */
+        body.mobile-view-mode header .flex,
+        body.mobile-view-mode .sticky .flex,
+        body.mobile-view-mode footer .flex,
+        body.mobile-view-mode #calendarGrid ~ div .flex {
+            justify-content: center !important;
+            align-items: center !important;
+            text-align: center !important;
+        }
+        body.mobile-view-mode #semesterBannerTitle {
+            text-align: center;
+        }
+        body.mobile-view-mode .hide-in-mobile-mode {
+            display: none !important;
+        }
+        body.mobile-view-mode .show-in-mobile-mode {
+            display: flex !important;
+        }
+        body.mobile-view-mode .desktop-region-switcher,
+        body.mobile-view-mode .desktop-semester-switcher {
+            display: none !important;
+        }
+        /* عرض أسبوعين جنب بعض في وضع الجوال مع تصغير مدروس للخطوط والحشوات */
+        body.mobile-view-mode #calendarGrid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 6px !important;
+        }
+        body.mobile-view-mode .week-card h3 {
+            font-size: 9.5px !important;
+        }
+        body.mobile-view-mode .week-card > div:first-child {
+            padding: 3px 5px !important;
+        }
+        body.mobile-view-mode .week-card > div:nth-child(2) {
+            padding: 2px 5px !important;
+            font-size: 8px !important;
+        }
+        body.mobile-view-mode .week-card [id^="day_"] {
+            padding: 2px 4px !important;
+        }
+        body.mobile-view-mode .week-card [id^="day_"] > div {
+            font-size: 8.5px !important;
+            gap: 2px !important;
+        }
+        body.mobile-view-mode .week-card [id^="day_"] .truncate {
+            font-size: 8px !important;
+            padding: 1px 2px !important;
+        }
+
+        /* تصغير نافذة تفاصيل الإجازات لتناسب وضع الجوال */
+        body.mobile-view-mode #holidaysModal > div {
+            max-width: 390px !important;
+            border-radius: 16px !important;
+        }
+        body.mobile-view-mode #holidaysModalTitle {
+            font-size: 13px !important;
+        }
+        body.mobile-view-mode #holidaysModalSubtitle {
+            font-size: 10px !important;
+        }
+        body.mobile-view-mode #holidaysModalList {
+            padding: 10px !important;
+            gap: 6px !important;
+            max-height: 70vh !important;
+        }
+        body.mobile-view-mode #holidaysModalList > div {
+            padding: 8px 10px !important;
+            border-radius: 12px !important;
+        }
+        body.mobile-view-mode #holidaysModalList > div .text-xs {
+            font-size: 11px !important;
+        }
+        body.mobile-view-mode #holidaysModalList > div .text-\[11px\] {
+            font-size: 10px !important;
+        }
+        body.mobile-view-mode #holidaysModalList > div .text-\[10px\] {
+            font-size: 9px !important;
+            padding: 1px 6px !important;
+        }
+
+        /* تنسيق الطباعة */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; color: black !important; }
+            #calendarGrid {
+                display: grid !important;
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                gap: 6px !important;
+            }
+            .week-card { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <div id="pageContainer" class="w-full flex-1 flex flex-col transition-all duration-300">
+
+        <!-- 1. رأس الصفحة -->
+        <header class="bg-white dark:bg-slate-900 border-b-2 shadow-sm transition-colors duration-200" style="border-bottom-color: var(--header-border);">
+            <div class="max-w-[1440px] mx-auto px-2.5 py-2 sm:px-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <!-- يمين: الشعار واسم التطبيق -->
+                    <div class="flex items-center gap-2 shrink-0">
+                        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl text-white flex items-center justify-center shadow-sm shrink-0" style="background: linear-gradient(135deg, var(--brand-primary), var(--brand-dark));">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="leading-tight">
+                            <div class="moe-brand-text text-xs sm:text-sm font-black text-slate-900 dark:text-white">التقويم الدراسي ١٤٤٨ / ١٤٤٩هـ</div>
+                            <div class="moe-brand-text text-[10px] font-bold text-slate-500 dark:text-slate-400">توزيع الأسابيع الدراسية التفاعلي</div>
+                        </div>
+                    </div>
+
+                    <!-- الوسط: مبدل التقويم (جميع مناطق المملكة / المنطقة الغربية) -->
+                    <div class="desktop-region-switcher moe-subtle-bg flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+                        <button type="button" id="regionAllBtn" onclick="switchRegion('all')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all">
+                            جميع مناطق المملكة
+                        </button>
+                        <button type="button" id="regionWestBtn" onclick="switchRegion('west')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all">
+                            المنطقة الغربية (مكة - المدينة - جدة - الطائف)
+                        </button>
+                    </div>
+                    <!-- يسار: تاريخ اليوم + أيقونة وضع العرض + 3 دوائر ألوان القوالب -->
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <!-- شارة تاريخ اليوم الحالي (قابلة للنقر للانتقال إلى الأسبوع الحالي) -->
+                        <button type="button" id="todayBadge" onclick="scrollToCurrentWeek(true)" title="اضغط للانتقال إلى الأسبوع الحالي" class="flex items-center gap-1.5 text-[11px] font-black text-emerald-950 dark:text-emerald-100 bg-gradient-to-r from-emerald-100 to-teal-100 dark:from-emerald-900/90 dark:to-teal-900/90 border border-emerald-500/80 px-2.5 py-1 rounded-xl shadow-xs whitespace-nowrap cursor-pointer hover:brightness-95 active:scale-95 transition">
+                            <!-- يملأ تلقائياً -->
+                        </button>
+
+                        <!-- أيقونة التبديل بين وضع الكمبيوتر والجوال -->
+                        <button type="button" id="viewModeBtn" onclick="toggleViewMode()" title="التبديل بين وضع الكمبيوتر والجوال" class="moe-subtle-bg p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:brightness-95 transition">
+                            <!-- أيقونة الجوال (تظهر في وضع الكمبيوتر) -->
+                            <svg id="iconToMobile" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                            <!-- أيقونة الكمبيوتر (تظهر في وضع الجوال) -->
+                            <svg id="iconToDesktop" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </button>
+
+                        <!-- 3 دوائر ألوان فقط لاختيار القالب بدون أسماء -->
+                        <div class="moe-subtle-bg flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-2 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+                            <button type="button" id="themeBtn_light" onclick="setTheme('light')" title="القالب الأبيض" aria-label="القالب الأبيض" class="w-4 h-4 rounded-full bg-white border-2 border-slate-400 hover:scale-110 transition"></button>
+                            <button type="button" id="themeBtn_moe" onclick="setTheme('moe')" title="القالب الأخضر الرسمي لوزارة التعليم" aria-label="القالب الأخضر الرسمي لوزارة التعليم" class="w-4 h-4 rounded-full bg-[#15573d] border-2 border-[#c59b27] hover:scale-110 transition"></button>
+                            <button type="button" id="themeBtn_dark" onclick="setTheme('dark')" title="القالب الداكن" aria-label="القالب الداكن" class="w-4 h-4 rounded-full bg-slate-900 border-2 border-slate-500 hover:scale-110 transition"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. شريط التحكم والتنقل -->
+        <div class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-xs no-print">
+            <div class="max-w-[1440px] mx-auto px-2.5 py-1.5 sm:px-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <!-- أزرار الفصول الدراسية (وضع الكمبيوتر) -->
+                    <div class="desktop-semester-switcher flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700">
+                        <button type="button" id="tabSem1" onclick="switchSemester(1)" class="px-3 py-1 rounded-lg font-extrabold text-[11px] sm:text-xs transition-all flex items-center gap-1 text-white shadow-xs" style="background-color: var(--brand-primary);">
+                            <span>الفصل الأول</span>
+                            <span id="sem1CountBadge" class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/25">19</span>
+                        </button>
+                        <button type="button" id="tabSem2" onclick="switchSemester(2)" class="px-3 py-1 rounded-lg font-extrabold text-[11px] sm:text-xs transition-all flex items-center gap-1 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700">
+                            <span>الفصل الثاني</span>
+                            <span id="sem2CountBadge" class="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700">19</span>
+                        </button>
+                    </div>
+
+                    <!-- زرا التبديل المدمجان لوضع الجوال (المنطقة في قائمة منسدلة وبجانبها الفصل في قائمة منسدلة) -->
+                    <div class="show-in-mobile-mode hidden items-center gap-1.5 w-full justify-center">
+                        <div class="relative flex-1">
+                            <select id="mobileRegionSelect" onchange="switchRegion(this.value)" title="اختر المنطقة" class="w-full appearance-none px-2.5 py-1.5 pl-6 rounded-xl font-extrabold text-[11px] text-white shadow-xs transition cursor-pointer focus:outline-none text-center" style="background-color: var(--brand-primary);">
+                                <option value="all" class="bg-white text-slate-900">🗺️ جميع المناطق</option>
+                                <option value="west" class="bg-white text-slate-900">🗺️ المنطقة الغربية</option>
+                            </select>
+                            <svg class="w-3.5 h-3.5 text-white pointer-events-none absolute left-2 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                        <div class="relative flex-1">
+                            <select id="mobileSemesterSelect" onchange="switchSemester(parseInt(this.value, 10))" title="اختر الفصل الدراسي" class="w-full appearance-none px-2.5 py-1.5 pl-6 rounded-xl font-extrabold text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-600 shadow-xs transition cursor-pointer focus:outline-none text-center">
+                                <option value="1" id="mobileSem1Option">📚 الفصل الأول</option>
+                                <option value="2" id="mobileSem2Option">📚 الفصل الثاني</option>
+                            </select>
+                            <svg class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 pointer-events-none absolute left-2 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- نموذج إضافة حدث سريع بالتاريخ -->
+                    <form onsubmit="addQuickEventByDate(event)" class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 flex-1 min-w-[240px]">
+                        <input type="date" id="quickEventDate" min="2026-08-23" max="2027-07-02" required title="اختر التاريخ" class="px-1.5 py-1 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none">
+                        <input type="text" id="quickEventTitle" placeholder="+ حدث سريع..." required class="flex-1 min-w-[85px] px-2 py-1 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none">
+                        <select id="quickEventCategory" title="فئة الحدث" class="hide-in-mobile-mode px-1.5 py-1 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none">
+                            <option value="holiday">🌴 الإجازة</option>
+                            <option value="work">💼 العمل</option>
+                            <option value="personal">👤 الشخصية</option>
+                        </select>
+                        <button type="submit" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold text-white transition shrink-0 shadow-xs" style="background-color: var(--brand-primary);">إضافة</button>
+                    </form>
+
+                    <!-- أدوات التحكم -->
+                    <div class="flex items-center gap-1">
+                        <!-- حقل بحث -->
+                        <div class="relative hide-in-mobile-mode hidden md:block">
+                            <input type="text" id="searchInput" oninput="renderCalendar()" placeholder="بحث..." class="w-32 lg:w-36 pl-2 pr-6 py-1 text-[11px] font-semibold rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none">
+                            <svg class="w-3.5 h-3.5 text-slate-400 absolute right-2 top-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+
+                        <!-- زر إخفاء/إظهار الأسابيع المنتهية -->
+                        <button type="button" id="hideEndedBtn" onclick="toggleHideEndedWeeks()" title="إخفاء / إظهار الأسابيع المنتهية" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:text-red-600 transition">
+                            <svg id="eyeOpenIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+                            </svg>
+                            <svg id="eyeClosedIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+                            </svg>
+                        </button>
+
+                        <!-- زر الطباعة السريع -->
+                        <button type="button" onclick="window.print()" title="طباعة التقويم" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                            </svg>
+                        </button>
+
+                        <!-- قائمة الإعدادات -->
+                        <div class="relative">
+                            <button type="button" id="settingsMenuBtn" onclick="toggleMenu()" title="الإعدادات" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                                </svg>
+                            </button>
+                            <div id="optionsDropdown" class="hidden absolute left-0 mt-1.5 w-60 rounded-2xl bg-white dark:bg-slate-800 shadow-xl border border-slate-200 dark:border-slate-700 py-2 z-50">
+                                <div class="px-3.5 py-1 text-[10px] font-black text-slate-400">إظهار / إخفاء فئات الأحداث</div>
+                                <button type="button" onclick="toggleCategoryVisibility('holiday')" class="w-full text-right px-3.5 py-1.5 text-[11px] font-bold hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-between">
+                                    <span>🌴 الإجازات</span>
+                                    <span id="catToggle_holiday" class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">مفعل</span>
+                                </button>
+                                <button type="button" onclick="toggleCategoryVisibility('work')" class="w-full text-right px-3.5 py-1.5 text-[11px] font-bold hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-between">
+                                    <span>💼 العمل</span>
+                                    <span id="catToggle_work" class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">مفعل</span>
+                                </button>
+                                <button type="button" onclick="toggleCategoryVisibility('personal')" class="w-full text-right px-3.5 py-1.5 text-[11px] font-bold hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-between">
+                                    <span>👤 الشخصية</span>
+                                    <span id="catToggle_personal" class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">مفعل</span>
+                                </button>
+                                <hr class="my-1 border-slate-200 dark:border-slate-700">
+                                <button type="button" onclick="toggleFinancialBadges()" class="w-full text-right px-3.5 py-1.5 text-[11px] font-bold hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-between">
+                                    <span>💰 الراتب وحساب المواطن</span>
+                                    <span id="finToggleStatus" class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">مفعل</span>
+                                </button>
+                                <hr class="my-1 border-slate-200 dark:border-slate-700">
+                                <button type="button" onclick="deleteAllCustomEvents()" class="w-full text-right px-3.5 py-1.5 text-[11px] font-bold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40">حذف جميع الأحداث</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. المحتوى الرئيسي وشبكة الأسابيع -->
+        <main class="max-w-[1440px] mx-auto w-full px-2.5 py-2.5 sm:px-4 flex-1">
+            <!-- شريط عنوان الفصل وشريط التقدم المرئي -->
+            <div class="mb-2 rounded-xl text-white px-3 py-1.5 shadow-xs" style="background: linear-gradient(to left, var(--brand-primary), var(--brand-dark));">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <h2 id="semesterBannerTitle" class="text-xs sm:text-sm font-black">الفصل الدراسي الأول</h2>
+                        <span id="regionBannerTag" class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-bold">جميع مناطق المملكة</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" id="currentWeekJumpBtn" onclick="scrollToCurrentWeek(true)" title="الانتقال إلى الأسبوع الحالي" class="hidden text-[11px] font-black bg-emerald-500/90 hover:bg-emerald-400 text-white px-2.5 py-0.5 rounded-lg shadow-xs transition cursor-pointer">
+                            الأسبوع الحالي
+                        </button>
+                        <div id="semesterProgressText" class="text-[11px] font-bold bg-black/20 px-2.5 py-0.5 rounded-lg">
+                            جاري الحساب...
+                        </div>
+                    </div>
+                </div>
+                <!-- شريط التقدم -->
+                <div class="mt-1.5 w-full h-1.5 bg-black/25 rounded-full overflow-hidden">
+                    <div id="semesterProgressBar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background-color: var(--brand-accent);"></div>
+                </div>
+            </div>
+
+            <!-- شبكة البطاقات (حتى 5 أعمدة في الشاشات العريضة) -->
+            <div id="calendarGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2">
+                <!-- يتم التوليد ديناميكياً -->
+            </div>
+
+            <!-- شريط الدليل اللوني -->
+            <div class="mt-3 bg-white dark:bg-slate-900 rounded-xl p-2 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-bold shadow-xs no-print">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span> أسبوع منتهي (مظلل بالأحمر)</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> الأسبوع الحالي</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-emerald-500 animate-pulse inline-block"></span> اليوم الحالي</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span> الإحصائيات</span>
+                    <span class="px-1.5 py-0.5 rounded bg-teal-100 text-teal-900 dark:bg-teal-900/50 dark:text-teal-200">💰 الراتب (27م)</span>
+                    <span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-900 dark:bg-indigo-900/50 dark:text-indigo-200">🏦 حساب المواطن (10م)</span>
+                </div>
+                <div class="text-slate-500 dark:text-slate-400 text-[10px]">انقر على أي يوم لعرض العد التنازلي وإضافة حدث</div>
+            </div>
+        </main>
+
+        <!-- 4. التذييل -->
+        <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-3 py-2.5">
+            <div class="max-w-[1440px] mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-1 text-xs text-slate-600 dark:text-slate-400">
+                <div class="font-bold">التقويم الدراسي التفاعلي ١٤٤٨ / ١٤٤٩هـ</div>
+                <div class="font-extrabold" style="color: var(--brand-primary);">المصمم: أ. عمار الاحمد</div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- نافذة تفاصيل اليوم والعد التنازلي -->
+    <div id="eventModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div class="text-white px-4 py-3 flex items-center justify-between" style="background: linear-gradient(to left, var(--brand-primary), var(--brand-dark));">
+                <div>
+                    <h3 id="modalDayTitle" class="text-base font-black">تفاصيل اليوم</h3>
+                    <p id="modalDateSubtitle" class="text-xs text-white/85 font-bold mt-0.5"></p>
+                </div>
+                <button type="button" onclick="closeModal()" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-4 space-y-3">
+                <div class="p-3 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-950/50 dark:to-teal-950/50 border border-emerald-200 dark:border-emerald-800 text-center">
+                    <div class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">العد التنازلي لهذا التاريخ</div>
+                    <div id="countdownValue" class="text-lg font-black text-emerald-900 dark:text-white mt-0.5"></div>
+                </div>
+                <div id="modalFinancialInfo" class="hidden space-y-1.5"></div>
+                <div>
+                    <div class="text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">الأحداث والملاحظات المسجلة:</div>
+                    <div id="modalEventsList" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+                </div>
+                <form onsubmit="saveModalEvent(event)" class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+                    <div class="text-xs font-extrabold" id="formModeLabel" style="color: var(--brand-primary);">إضافة حدث أو ملاحظة جديدة:</div>
+                    <input type="text" id="modalEventInput" required placeholder="اكتب اسم الحدث..." class="w-full px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none">
+                    <div class="flex items-center justify-between gap-2">
+                        <select id="modalEventCategory" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none">
+                            <option value="holiday">🌴 الإجازة</option>
+                            <option value="work">💼 العمل</option>
+                            <option value="personal">👤 الشخصية</option>
+                        </select>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" id="cancelEditBtn" onclick="cancelEditMode()" class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">إلغاء</button>
+                            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold text-white transition" style="background-color: var(--brand-primary);">حفظ الحدث</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- نافذة تفاصيل الإجازات في الإحصائيات -->
+    <div id="holidaysModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div class="text-white px-4 py-3 flex items-center justify-between" style="background: linear-gradient(to left, #4f46e5, #6d28d9);">
+                <div>
+                    <h3 id="holidaysModalTitle" class="text-base font-black">قائمة الإجازات</h3>
+                    <p id="holidaysModalSubtitle" class="text-xs text-white/85 font-bold mt-0.5"></p>
+                </div>
+                <button type="button" onclick="closeHolidaysModal()" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div id="holidaysModalList" class="p-4 space-y-2 max-h-[65vh] overflow-y-auto">
+                <!-- يتم التعبئة ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- رسالة تنبيه عائمة (Toast) -->
+    <div id="toastMessage" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2 rounded-xl shadow-xl text-xs font-extrabold transition-all"></div>
+
+    <script>
+        // ==========================================
+        // 1. دالة مساعدة لتوليد أيام الأسبوع بدقة هجرية وميلادية
+        // ==========================================
+        const ARABIC_DAYS = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+
+        function generateWeekDays(startIso, startHDay, startHMonth, startHYear, hMonthDays, eventsMap = {}, includeWeekend = true) {
+            const days = [];
+            const dt = new Date(startIso + "T00:00:00");
+            let hD = startHDay;
+            let hM = startHMonth;
+            let hY = startHYear;
+            const totalDays = includeWeekend ? 7 : 5;
+
+            for (let i = 0; i < totalDays; i++) {
+                const y = dt.getFullYear();
+                const m = dt.getMonth() + 1;
+                const d = dt.getDate();
+                const iso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+                const dow = dt.getDay();
+                const isWeekend = dow === 5 || dow === 6;
+
+                const obj = {
+                    iso,
+                    day: ARABIC_DAYS[dow],
+                    hijri: `${hD}/${hM}/${hY}`,
+                    greg: `${d}/${m}/${y}`,
+                    isWeekend,
+                    defaultEvent: eventsMap[iso] || null
+                };
+                days.push(obj);
+
+                // اليوم التالي
+                dt.setDate(dt.getDate() + 1);
+                hD++;
+                if (hD > hMonthDays) {
+                    hD = 1;
+                    hM++;
+                    if (hM > 12) {
+                        hM = 1;
+                        hY++;
+                    }
+                }
+            }
+            return days;
+        }
+
+        // ==========================================
+        // 2. بيانات التقويمين (جميع المناطق + المنطقة الغربية)
+        // ==========================================
+        const ALL_REGIONS_DATA = {
+            name: "جميع مناطق المملكة",
+            1: {
+                title: "الفصل الدراسي الأول",
+                weekCount: 19,
+                items: [
+                    { type: "week", id: "a_s1_w1", title: "الأسبوع الأول", badge: "1", hijriMonth: "ربيع الأول ١٤٤٨هـ", gregMonth: "August 2026", days: generateWeekDays("2026-08-23", 10, 3, 1448, 29) },
+                    { type: "week", id: "a_s1_w2", title: "الأسبوع الثاني", badge: "2", hijriMonth: "ربيع الأول ١٤٤٨هـ", gregMonth: "Aug / Sep 2026", days: generateWeekDays("2026-08-30", 17, 3, 1448, 29) },
+                    { type: "week", id: "a_s1_w3", title: "الأسبوع الثالث", badge: "3", hijriMonth: "ربيع الأول ١٤٤٨هـ", gregMonth: "Sep 2026", days: generateWeekDays("2026-09-06", 24, 3, 1448, 29) },
+                    { type: "week", id: "a_s1_w4", title: "الأسبوع الرابع", badge: "4", hijriMonth: "ربيع ثاني ١٤٤٨هـ", gregMonth: "Sep 2026", days: generateWeekDays("2026-09-13", 2, 4, 1448, 30) },
+                    { type: "week", id: "a_s1_w5", title: "الأسبوع الخامس", badge: "5", hijriMonth: "ربيع ثاني ١٤٤٨هـ", gregMonth: "Sep 2026", days: generateWeekDays("2026-09-20", 9, 4, 1448, 30, {
+                        "2026-09-23": { text: "اليوم الوطني", category: "holiday" },
+                        "2026-09-24": { text: "اليوم الوطني", category: "holiday" }
+                    })},
+                    { type: "week", id: "a_s1_w6", title: "الأسبوع السادس", badge: "6", hijriMonth: "ربيع ثاني ١٤٤٨هـ", gregMonth: "Sep / Oct 2026", days: generateWeekDays("2026-09-27", 16, 4, 1448, 30) },
+                    { type: "week", id: "a_s1_w7", title: "الأسبوع السابع", badge: "7", hijriMonth: "ربيع ثاني ١٤٤٨هـ", gregMonth: "October 2026", days: generateWeekDays("2026-10-04", 23, 4, 1448, 30) },
+                    { type: "week", id: "a_s1_w8", title: "الأسبوع الثامن", badge: "8", hijriMonth: "ربيع ٢ / جمادى ١", gregMonth: "October 2026", days: generateWeekDays("2026-10-11", 30, 4, 1448, 30) },
+                    { type: "week", id: "a_s1_w9", title: "الأسبوع التاسع", badge: "9", hijriMonth: "جمادى أول ١٤٤٨هـ", gregMonth: "October 2026", days: generateWeekDays("2026-10-18", 7, 5, 1448, 30) },
+                    { type: "week", id: "a_s1_w10", title: "الأسبوع العاشر", badge: "10", hijriMonth: "جمادى أول ١٤٤٨هـ", gregMonth: "October 2026", days: generateWeekDays("2026-10-25", 14, 5, 1448, 30, {
+                        "2026-10-25": { text: "إجازة إضافية", category: "holiday" }
+                    })},
+                    { type: "week", id: "a_s1_w11", title: "الأسبوع الحادي عشر", badge: "11", hijriMonth: "جمادى أول ١٤٤٨هـ", gregMonth: "November 2026", days: generateWeekDays("2026-11-01", 21, 5, 1448, 30) },
+                    { type: "week", id: "a_s1_w12", title: "الأسبوع الثاني عشر", badge: "12", hijriMonth: "جمادى أول / ثاني", gregMonth: "November 2026", days: generateWeekDays("2026-11-08", 28, 5, 1448, 30) },
+                    { type: "week", id: "a_s1_w13", title: "الأسبوع الثالث عشر", badge: "13", hijriMonth: "جمادى ثاني ١٤٤٨هـ", gregMonth: "November 2026", days: generateWeekDays("2026-11-15", 5, 6, 1448, 29, {
+                        "2026-11-20": { text: "🌴 بداية إجازة الخريف", category: "holiday" }
+                    })},
+                    { type: "week", id: "a_s1_w14", title: "الأسبوع الرابع عشر", badge: "14", hijriMonth: "جمادى ثاني ١٤٤٨هـ", gregMonth: "Nov / Dec 2026", days: generateWeekDays("2026-11-29", 19, 6, 1448, 29, {
+                        "2026-11-29": { text: "🌴 العودة + إجازة إضافية", category: "holiday" }
+                    })},
+                    { type: "week", id: "a_s1_w15", title: "الأسبوع الخامس عشر", badge: "15", hijriMonth: "جمادى ٢ / رجب", gregMonth: "December 2026", days: generateWeekDays("2026-12-06", 26, 6, 1448, 29) },
+                    { type: "week", id: "a_s1_w16", title: "الأسبوع السادس عشر", badge: "16", hijriMonth: "رجب ١٤٤٨هـ", gregMonth: "December 2026", days: generateWeekDays("2026-12-13", 4, 7, 1448, 30) },
+                    { type: "week", id: "a_s1_w17", title: "الأسبوع السابع عشر", badge: "17", hijriMonth: "رجب ١٤٤٨هـ", gregMonth: "December 2026", days: generateWeekDays("2026-12-20", 11, 7, 1448, 30) },
+                    { type: "week", id: "a_s1_w18", title: "الأسبوع الثامن عشر", badge: "18", hijriMonth: "رجب ١٤٤٨هـ", gregMonth: "December 2026", days: generateWeekDays("2026-12-27", 18, 7, 1448, 30) },
+                    { type: "week", id: "a_s1_w19", title: "الأسبوع التاسع عشر", badge: "19", hijriMonth: "رجب ١٤٤٨هـ", gregMonth: "January 2027", days: generateWeekDays("2027-01-03", 25, 7, 1448, 30, {
+                        "2027-01-03": { text: "اختبارات نهاية الفصل", category: "work" },
+                        "2027-01-04": { text: "اختبارات نهاية الفصل", category: "work" },
+                        "2027-01-05": { text: "اختبارات نهاية الفصل", category: "work" },
+                        "2027-01-06": { text: "اختبارات نهاية الفصل", category: "work" },
+                        "2027-01-07": { text: "إجازة إضافية", category: "holiday" },
+                        "2027-01-08": { text: "🌴 بداية إجازة نهاية الفصل الأول", category: "holiday" }
+                    })},
+                    {
+                        type: "stats", id: "a_s1_stats", title: "إحصائيات الفصل الأول",
+                        holidayLabel: "الباقي على إجازة الفصل الأول",
+                        endDateIso: "2027-01-08",
+                        holidays: [
+                            { name: "إجازة اليوم الوطني", startDate: "2026-09-23", endDate: "2026-09-24", duration: "يومان", dateText: "12 - 13 ربيع الثاني ١٤٤٨هـ (23 - 24 سبتمبر)" },
+                            { name: "إجازة إضافية", startDate: "2026-10-25", endDate: "2026-10-25", duration: "يوم واحد", dateText: "14 جمادى الأولى ١٤٤٨هـ (25 أكتوبر)" },
+                            { name: "إجازة الخريف", startDate: "2026-11-20", endDate: "2026-11-28", duration: "9 أيام", dateText: "10 - 18 جمادى الآخرة ١٤٤٨هـ (20 - 28 نوفمبر)" },
+                            { name: "إجازة إضافية", startDate: "2027-01-07", endDate: "2027-01-07", duration: "يوم واحد", dateText: "29 رجب ١٤٤٨هـ (7 يناير)" }
+                        ],
+                        rows: [
+                            { label: "أسابيع الدراسة", value: "19 أسبوع" },
+                            { label: "أيام الدراسة", value: "93 يوم" },
+                            { label: "الإجازات المتبقية", isDynamicHoliday: true },
+                            { label: "بداية الثاني", value: "1448/8/9هـ" }
+                        ]
+                    }
+                ]
+            },
+            2: {
+                title: "الفصل الدراسي الثاني",
+                weekCount: 19,
+                items: [
+                    { type: "week", id: "a_s2_w1", title: "الأسبوع الأول", badge: "1", hijriMonth: "شعبان ١٤٤٨هـ", gregMonth: "January 2027", days: generateWeekDays("2027-01-17", 9, 8, 1448, 30) },
+                    { type: "week", id: "a_s2_w2", title: "الأسبوع الثاني", badge: "2", hijriMonth: "شعبان ١٤٤٨هـ", gregMonth: "January 2027", days: generateWeekDays("2027-01-24", 16, 8, 1448, 30) },
+                    { type: "week", id: "a_s2_w3", title: "الأسبوع الثالث", badge: "3", hijriMonth: "شعبان ١٤٤٨هـ", gregMonth: "Jan / Feb 2027", days: generateWeekDays("2027-01-31", 23, 8, 1448, 30) },
+                    { type: "week", id: "a_s2_w4", title: "الأسبوع الرابع", badge: "4", hijriMonth: "شعبان / رمضان", gregMonth: "February 2027", days: generateWeekDays("2027-02-07", 30, 8, 1448, 30) },
+                    { type: "week", id: "a_s2_w5", title: "الأسبوع الخامس", badge: "5", hijriMonth: "رمضان ١٤٤٨هـ", gregMonth: "February 2027", days: generateWeekDays("2027-02-14", 7, 9, 1448, 30) },
+                    { type: "week", id: "a_s2_w6", title: "الأسبوع السادس", badge: "6", hijriMonth: "رمضان ١٤٤٨هـ", gregMonth: "February 2027", days: generateWeekDays("2027-02-21", 14, 9, 1448, 30, {
+                        "2027-02-21": { text: "يوم التأسيس", category: "holiday" },
+                        "2027-02-22": { text: "يوم التأسيس", category: "holiday" },
+                        "2027-02-26": { text: "🌴 بداية إجازة عيد الفطر", category: "holiday" }
+                    })},
+                    { type: "week", id: "a_s2_w7", title: "الأسبوع السابع", badge: "7", hijriMonth: "شوال ١٤٤٨هـ", gregMonth: "March 2027", days: generateWeekDays("2027-03-14", 6, 10, 1448, 30, {
+                        "2027-03-14": { text: "🌴 العودة من إجازة عيد الفطر", category: "holiday" }
+                    })},
+                    { type: "week", id: "a_s2_w8", title: "الأسبوع الثامن", badge: "8", hijriMonth: "شوال ١٤٤٨هـ", gregMonth: "March 2027", days: generateWeekDays("2027-03-21", 13, 10, 1448, 30) },
+                    { type: "week", id: "a_s2_w9", title: "الأسبوع التاسع", badge: "9", hijriMonth: "شوال ١٤٤٨هـ", gregMonth: "Mar / April 2027", days: generateWeekDays("2027-03-28", 20, 10, 1448, 30) },
+                    { type: "week", id: "a_s2_w10", title: "الأسبوع العاشر", badge: "10", hijriMonth: "شوال / ذو القعدة", gregMonth: "April 2027", days: generateWeekDays("2027-04-04", 27, 10, 1448, 30) },
+                    { type: "week", id: "a_s2_w11", title: "الأسبوع الحادي عشر", badge: "11", hijriMonth: "ذو القعدة ١٤٤٨هـ", gregMonth: "April 2027", days: generateWeekDays("2027-04-11", 4, 11, 1448, 29, {
+                        "2027-04-11": { text: "إجازة إضافية", category: "holiday" }
+                    })},
+                    { type: "week", id: "a_s2_w12", title: "الأسبوع الثاني عشر", badge: "12", hijriMonth: "ذو القعدة ١٤٤٨هـ", gregMonth: "April 2027", days: generateWeekDays("2027-04-18", 11, 11, 1448, 29) },
+                    { type: "week", id: "a_s2_w13", title: "الأسبوع الثالث عشر", badge: "13", hijriMonth: "ذو القعدة ١٤٤٨هـ", gregMonth: "April 2027", days: generateWeekDays("2027-04-25", 18, 11, 1448, 29) },
+                    { type: "week", id: "a_s2_w14", title: "الأسبوع الرابع عشر", badge: "14", hijriMonth: "ذو القعدة ١٤٤٨هـ", gregMonth: "May 2027", days: generateWeekDays("2027-05-02", 25, 11, 1448, 29, {
+                        "2027-05-07": { text: "🌴 بداية إجازة عيد الأضحى", category: "holiday" }
+                    })},
+                    { type: "week", id: "a_s2_w15", title: "الأسبوع الخامس عشر", badge: "15", hijriMonth: "ذو الحجة ١٤٤٨هـ", gregMonth: "May 2027", days: generateWeekDays("2027-05-23", 17, 12, 1448, 30, {
+                        "2027-05-23": { text: "🌴 العودة من إجازة عيد الأضحى", category: "holiday" }
+                    })},
+                    { type: "week", id: "a_s2_w16", title: "الأسبوع السادس عشر", badge: "16", hijriMonth: "ذو الحجة ١٤٤٨هـ", gregMonth: "May / June 2027", days: generateWeekDays("2027-05-30", 24, 12, 1448, 30) },
+                    { type: "week", id: "a_s2_w17", title: "الأسبوع السابع عشر", badge: "17", hijriMonth: "محرم ١٤٤٩هـ", gregMonth: "June 2027", days: generateWeekDays("2027-06-06", 1, 1, 1449, 30) },
+                    { type: "week", id: "a_s2_w18", title: "الأسبوع الثامن عشر", badge: "18", hijriMonth: "محرم ١٤٤٩هـ", gregMonth: "June 2027", days: generateWeekDays("2027-06-13", 8, 1, 1449, 30) },
+                    { type: "week", id: "a_s2_w19", title: "الأسبوع التاسع عشر", badge: "19", hijriMonth: "محرم ١٤٤٩هـ", gregMonth: "June 2027", days: generateWeekDays("2027-06-20", 15, 1, 1449, 30, {
+                        "2027-06-20": { text: "اختبارات نهاية الفصل", category: "work" },
+                        "2027-06-21": { text: "اختبارات نهاية الفصل", category: "work" },
+                        "2027-06-22": { text: "اختبارات نهاية الفصل", category: "work" },
+                        "2027-06-23": { text: "اختبارات نهاية الفصل", category: "work" },
+                        "2027-06-24": { text: "🌴 بداية إجازة نهاية العام", category: "holiday" }
+                    })},
+                    {
+                        type: "stats", id: "a_s2_stats", title: "إحصائيات الفصل الثاني",
+                        holidayLabel: "الباقي على إجازة نهاية العام",
+                        endDateIso: "2027-06-24",
+                        holidays: [
+                            { name: "إجازة يوم التأسيس", startDate: "2027-02-21", endDate: "2027-02-22", duration: "يومان", dateText: "14 - 15 رمضان ١٤٤٨هـ (21 - 22 فبراير)" },
+                            { name: "إجازة عيد الفطر", startDate: "2027-02-26", endDate: "2027-03-13", duration: "16 يوماً", dateText: "19 رمضان - 5 شوال ١٤٤٨هـ (26 فبراير - 13 مارس)" },
+                            { name: "إجازة إضافية", startDate: "2027-04-11", endDate: "2027-04-11", duration: "يوم واحد", dateText: "4 ذو القعدة ١٤٤٨هـ (11 أبريل)" },
+                            { name: "إجازة عيد الأضحى", startDate: "2027-05-07", endDate: "2027-05-22", duration: "16 يوماً", dateText: "1 - 16 ذو الحجة ١٤٤٨هـ (7 - 22 مايو)" }
+                        ],
+                        rows: [
+                            { label: "أسابيع الدراسة", value: "19 أسبوع" },
+                            { label: "أيام الدراسة", value: "93 يوم" },
+                            { label: "الإجازات المتبقية", isDynamicHoliday: true },
+                            { label: "العام الجديد", value: "1449/3/22هـ" }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        const WEST_REGION_DATA = {
+            name: "المنطقة الغربية (مكة - المدينة - جدة - الطائف)",
+            1: {
+                title: "الفصل الدراسي الأول",
+                weekCount: 18,
+                items: [
+                    { type: "week", id: "w_s1_w1", title: "الأسبوع الأول", badge: "1", hijriMonth: "ربيع الأول ١٤٤٨هـ", gregMonth: "Aug / Sep 2026", days: generateWeekDays("2026-08-30", 17, 3, 1448, 29, {}, true) },
+                    { type: "week", id: "w_s1_w2", title: "الأسبوع الثاني", badge: "2", hijriMonth: "ربيع الأول ١٤٤٨هـ", gregMonth: "Sep 2026", days: generateWeekDays("2026-09-06", 24, 3, 1448, 29, {}, true) },
+                    { type: "week", id: "w_s1_w3", title: "الأسبوع الثالث", badge: "3", hijriMonth: "ربيع ثاني ١٤٤٨هـ", gregMonth: "Sep 2026", days: generateWeekDays("2026-09-13", 2, 4, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s1_w4", title: "الأسبوع الرابع", badge: "4", hijriMonth: "ربيع ثاني ١٤٤٨هـ", gregMonth: "Sep 2026", days: generateWeekDays("2026-09-20", 9, 4, 1448, 30, {
+                        "2026-09-23": { text: "اليوم الوطني", category: "holiday" },
+                        "2026-09-24": { text: "اليوم الوطني", category: "holiday" }
+                    }, true)},
+                    { type: "week", id: "w_s1_w5", title: "الأسبوع الخامس", badge: "5", hijriMonth: "ربيع ثاني ١٤٤٨هـ", gregMonth: "Sep / Oct 2026", days: generateWeekDays("2026-09-27", 16, 4, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s1_w6", title: "الأسبوع السادس", badge: "6", hijriMonth: "ربيع ثاني ١٤٤٨هـ", gregMonth: "October 2026", days: generateWeekDays("2026-10-04", 23, 4, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s1_w7", title: "الأسبوع السابع", badge: "7", hijriMonth: "ربيع ٢ / جمادى ١", gregMonth: "October 2026", days: generateWeekDays("2026-10-11", 30, 4, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s1_w8", title: "الأسبوع الثامن", badge: "8", hijriMonth: "جمادى أول ١٤٤٨هـ", gregMonth: "October 2026", days: generateWeekDays("2026-10-18", 7, 5, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s1_w9", title: "الأسبوع التاسع", badge: "9", hijriMonth: "جمادى أول ١٤٤٨هـ", gregMonth: "October 2026", days: generateWeekDays("2026-10-25", 14, 5, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s1_w10", title: "الأسبوع العاشر", badge: "10", hijriMonth: "جمادى أول ١٤٤٨هـ", gregMonth: "November 2026", days: generateWeekDays("2026-11-01", 21, 5, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s1_w11", title: "الأسبوع الحادي عشر", badge: "11", hijriMonth: "جمادى أول / ثاني", gregMonth: "November 2026", days: generateWeekDays("2026-11-08", 28, 5, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s1_w12", title: "الأسبوع الثاني عشر", badge: "12", hijriMonth: "جمادى ثاني ١٤٤٨هـ", gregMonth: "November 2026", days: generateWeekDays("2026-11-15", 5, 6, 1448, 29, {}, true) },
+                    { type: "week", id: "w_s1_w13", title: "الأسبوع الثالث عشر", badge: "13", hijriMonth: "جمادى ثاني ١٤٤٨هـ", gregMonth: "Nov / Dec 2026", days: generateWeekDays("2026-11-29", 19, 6, 1448, 29, {}, true) },
+                    { type: "week", id: "w_s1_w14", title: "الأسبوع الرابع عشر", badge: "14", hijriMonth: "جمادى ٢ / رجب", gregMonth: "December 2026", days: generateWeekDays("2026-12-06", 26, 6, 1448, 29, {}, true) },
+                    { type: "week", id: "w_s1_w15", title: "الأسبوع الخامس عشر", badge: "15", hijriMonth: "رجب ١٤٤٨هـ", gregMonth: "December 2026", days: generateWeekDays("2026-12-13", 4, 7, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s1_w16", title: "الأسبوع السادس عشر", badge: "16", hijriMonth: "رجب ١٤٤٨هـ", gregMonth: "December 2026", days: generateWeekDays("2026-12-20", 11, 7, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s1_w17", title: "الأسبوع السابع عشر", badge: "17", hijriMonth: "رجب ١٤٤٨هـ", gregMonth: "December 2026", days: generateWeekDays("2026-12-27", 18, 7, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s1_w18", title: "الأسبوع الثامن عشر", badge: "18", hijriMonth: "رجب ١٤٤٨هـ", gregMonth: "January 2027", days: generateWeekDays("2027-01-03", 25, 7, 1448, 30, {
+                        "2027-01-03": { text: "اختبارات نهاية الفصل الأول", category: "work" },
+                        "2027-01-04": { text: "اختبارات نهاية الفصل الأول", category: "work" },
+                        "2027-01-05": { text: "اختبارات نهاية الفصل الأول", category: "work" },
+                        "2027-01-06": { text: "اختبارات نهاية الفصل الأول", category: "work" },
+                        "2027-01-07": { text: "اختبارات نهاية الفصل الأول", category: "work" }
+                    }, true)},
+                    {
+                        type: "stats", id: "w_s1_stats", title: "إحصائيات الفصل الأول",
+                        holidayLabel: "الباقي على إجازة الفصل الأول",
+                        endDateIso: "2027-01-07",
+                        holidays: [
+                            { name: "إجازة اليوم الوطني", startDate: "2026-09-23", endDate: "2026-09-24", duration: "يومان", dateText: "12 - 13 ربيع الثاني ١٤٤٨هـ (23 - 24 سبتمبر)" },
+                            { name: "إجازة الخريف", startDate: "2026-11-20", endDate: "2026-11-28", duration: "9 أيام", dateText: "10 - 18 جمادى الآخرة ١٤٤٨هـ (20 - 28 نوفمبر)" }
+                        ],
+                        rows: [
+                            { label: "أسابيع الدراسة", value: "18 أسبوع" },
+                            { label: "أيام الدراسة", value: "88 يوم" },
+                            { label: "الإجازات المتبقية", isDynamicHoliday: true },
+                            { label: "بداية الثاني", value: "1448/8/9هـ" }
+                        ]
+                    }
+                ]
+            },
+            2: {
+                title: "الفصل الدراسي الثاني",
+                weekCount: 19,
+                items: [
+                    { type: "week", id: "w_s2_w1", title: "الأسبوع الأول", badge: "1", hijriMonth: "شعبان ١٤٤٨هـ", gregMonth: "January 2027", days: generateWeekDays("2027-01-17", 9, 8, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s2_w2", title: "الأسبوع الثاني", badge: "2", hijriMonth: "شعبان ١٤٤٨هـ", gregMonth: "January 2027", days: generateWeekDays("2027-01-24", 16, 8, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s2_w3", title: "الأسبوع الثالث", badge: "3", hijriMonth: "شعبان ١٤٤٨هـ", gregMonth: "Jan / Feb 2027", days: generateWeekDays("2027-01-31", 23, 8, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s2_w4", title: "الأسبوع الرابع", badge: "4", hijriMonth: "شعبان / رمضان", gregMonth: "February 2027", days: generateWeekDays("2027-02-07", 30, 8, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s2_w5", title: "الأسبوع الخامس", badge: "5", hijriMonth: "رمضان ١٤٤٨هـ", gregMonth: "February 2027", days: generateWeekDays("2027-02-14", 7, 9, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s2_w6", title: "الأسبوع السادس", badge: "6", hijriMonth: "رمضان ١٤٤٨هـ", gregMonth: "February 2027", days: generateWeekDays("2027-02-21", 14, 9, 1448, 30, {
+                        "2027-02-21": { text: "يوم التأسيس", category: "holiday" },
+                        "2027-02-22": { text: "يوم التأسيس", category: "holiday" }
+                    }, true)},
+                    { type: "week", id: "w_s2_w7", title: "الأسبوع السابع", badge: "7", hijriMonth: "شوال ١٤٤٨هـ", gregMonth: "March 2027", days: generateWeekDays("2027-03-14", 6, 10, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s2_w8", title: "الأسبوع الثامن", badge: "8", hijriMonth: "شوال ١٤٤٨هـ", gregMonth: "March 2027", days: generateWeekDays("2027-03-21", 13, 10, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s2_w9", title: "الأسبوع التاسع", badge: "9", hijriMonth: "شوال ١٤٤٨هـ", gregMonth: "Mar / April 2027", days: generateWeekDays("2027-03-28", 20, 10, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s2_w10", title: "الأسبوع العاشر", badge: "10", hijriMonth: "شوال / ذو القعدة", gregMonth: "April 2027", days: generateWeekDays("2027-04-04", 27, 10, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s2_w11", title: "الأسبوع الحادي عشر", badge: "11", hijriMonth: "ذو القعدة ١٤٤٨هـ", gregMonth: "April 2027", days: generateWeekDays("2027-04-11", 4, 11, 1448, 29, {}, true) },
+                    { type: "week", id: "w_s2_w12", title: "الأسبوع الثاني عشر", badge: "12", hijriMonth: "ذو القعدة ١٤٤٨هـ", gregMonth: "April 2027", days: generateWeekDays("2027-04-18", 11, 11, 1448, 29, {}, true) },
+                    { type: "week", id: "w_s2_w13", title: "الأسبوع الثالث عشر", badge: "13", hijriMonth: "ذو القعدة ١٤٤٨هـ", gregMonth: "April 2027", days: generateWeekDays("2027-04-25", 18, 11, 1448, 29, {}, true) },
+                    { type: "week", id: "w_s2_w14", title: "الأسبوع الرابع عشر", badge: "14", hijriMonth: "ذو الحجة ١٤٤٨هـ", gregMonth: "May 2027", days: generateWeekDays("2027-05-23", 17, 12, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s2_w15", title: "الأسبوع الخامس عشر", badge: "15", hijriMonth: "ذو الحجة ١٤٤٨هـ", gregMonth: "May / June 2027", days: generateWeekDays("2027-05-30", 24, 12, 1448, 30, {}, true) },
+                    { type: "week", id: "w_s2_w16", title: "الأسبوع السادس عشر", badge: "16", hijriMonth: "محرم ١٤٤٩هـ", gregMonth: "June 2027", days: generateWeekDays("2027-06-06", 1, 1, 1449, 30, {}, true) },
+                    { type: "week", id: "w_s2_w17", title: "الأسبوع السابع عشر", badge: "17", hijriMonth: "محرم ١٤٤٩هـ", gregMonth: "June 2027", days: generateWeekDays("2027-06-13", 8, 1, 1449, 30, {}, true) },
+                    { type: "week", id: "w_s2_w18", title: "الأسبوع الثامن عشر", badge: "18", hijriMonth: "محرم ١٤٤٩هـ", gregMonth: "June 2027", days: generateWeekDays("2027-06-20", 15, 1, 1449, 30, {}, true) },
+                    { type: "week", id: "w_s2_w19", title: "الأسبوع التاسع عشر", badge: "19", hijriMonth: "محرم ١٤٤٩هـ", gregMonth: "June / July 2027", days: generateWeekDays("2027-06-27", 22, 1, 1449, 30, {
+                        "2027-06-27": { text: "اختبارات نهاية الفصل الثاني", category: "work" },
+                        "2027-06-28": { text: "اختبارات نهاية الفصل الثاني", category: "work" },
+                        "2027-06-29": { text: "اختبارات نهاية الفصل الثاني", category: "work" },
+                        "2027-06-30": { text: "اختبارات نهاية الفصل الثاني", category: "work" },
+                        "2027-07-01": { text: "اختبارات نهاية الفصل الثاني", category: "work" }
+                    }, true)},
+                    {
+                        type: "stats", id: "w_s2_stats", title: "إحصائيات الفصل الثاني",
+                        holidayLabel: "الباقي على إجازة نهاية العام",
+                        endDateIso: "2027-07-01",
+                        holidays: [
+                            { name: "إجازة يوم التأسيس", startDate: "2027-02-21", endDate: "2027-02-22", duration: "يومان", dateText: "14 - 15 رمضان ١٤٤٨هـ (21 - 22 فبراير)" },
+                            { name: "إجازة عيد الفطر", startDate: "2027-02-26", endDate: "2027-03-13", duration: "16 يوماً", dateText: "19 رمضان - 5 شوال ١٤٤٨هـ (26 فبراير - 13 مارس)" },
+                            { name: "إجازة عيد الأضحى", startDate: "2027-04-30", endDate: "2027-05-22", duration: "23 يوماً", dateText: "23 ذو القعدة - 16 ذو الحجة ١٤٤٨هـ (30 أبريل - 22 مايو)" }
+                        ],
+                        rows: [
+                            { label: "أسابيع الدراسة", value: "19 أسبوع" },
+                            { label: "أيام الدراسة", value: "93 يوم" },
+                            { label: "الإجازات المتبقية", isDynamicHoliday: true },
+                            { label: "العام الجديد", value: "1449/3/27هـ" }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        const REGIONS = {
+            all: ALL_REGIONS_DATA,
+            west: WEST_REGION_DATA
+        };
+
+        // ==========================================
+        // 3. إدارة الحالة والتخزين
+        // ==========================================
+        const STORAGE_KEY = "saudi_academic_calendar_1448_v5";
+        let currentRegion = "all";
+        let currentSemester = 1;
+        let currentTheme = "light"; // light | moe | dark
+        let isMobileViewMode = false;
+        let showFinancialBadges = true;
+        let hideEndedWeeks = false;
+        let categoryVisibility = { holiday: true, work: true, personal: true };
+        let customEvents = {};
+        let currentSimDateStr = getLocalTodayISO();
+        let activeModalIso = null;
+        let editingEventIndex = null;
+
+        const HIJRI_MONTH_NAMES = {
+            1: "محرم", 2: "صفر", 3: "ربيع الأول", 4: "ربيع الثاني",
+            5: "جمادى الأولى", 6: "جمادى الآخرة", 7: "رجب", 8: "شعبان",
+            9: "رمضان", 10: "شوال", 11: "ذو القعدة", 12: "ذو الحجة"
+        };
+
+        const GREG_MONTH_NAMES = {
+            1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل",
+            5: "مايو", 6: "يونيو", 7: "يوليو", 8: "أغسطس",
+            9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"
+        };
+
+        const CATEGORY_CONFIG = {
+            holiday: { label: "الإجازة", style: "bg-yellow-100 text-yellow-900 border-yellow-300 dark:bg-yellow-900/60 dark:text-yellow-100 dark:border-yellow-700" },
+            work: { label: "العمل", style: "bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-900/60 dark:text-amber-100 dark:border-amber-700" },
+            personal: { label: "الشخصية", style: "bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-900/60 dark:text-sky-100 dark:border-sky-700" }
+        };
+
+        function getLocalTodayISO() {
+            const now = new Date();
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+        }
+
+        // مواعيد الراتب (27 م) وحساب المواطن (10 م) مع التقديم للخميس والتأخير للأحد
+        function buildFinancialMap() {
+            const map = {};
+            const addEntry = (iso, entry) => {
+                if (!map[iso]) map[iso] = [];
+                map[iso].push(entry);
+            };
+            const adjustWeekend = (year, month, day) => {
+                const dt = new Date(year, month - 1, day);
+                const dow = dt.getDay();
+                if (dow === 5) dt.setDate(dt.getDate() - 1);
+                else if (dow === 6) dt.setDate(dt.getDate() + 1);
+                return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+            };
+            const months = [
+                [2026, 8], [2026, 9], [2026, 10], [2026, 11], [2026, 12],
+                [2027, 1], [2027, 2], [2027, 3], [2027, 4], [2027, 5], [2027, 6], [2027, 7]
+            ];
+            months.forEach(([y, m]) => {
+                addEntry(adjustWeekend(y, m, 10), { type: "citizen" });
+                addEntry(adjustWeekend(y, m, 27), { type: "salary" });
+            });
+            return map;
+        }
+        const FINANCIAL_MAP = buildFinancialMap();
+
+        function formatSmartHijri(hijriStr) {
+            const parts = hijriStr.split("/").map(s => parseInt(s.trim(), 10));
+            if (parts.length < 3 || isNaN(parts[0])) return hijriStr;
+            const [d, m, y] = parts;
+            if (d === 1 && m === 1) return `${d}/${m} ${HIJRI_MONTH_NAMES[m]} ${y}هـ`;
+            if (d === 1) return `${d}/${m} ${HIJRI_MONTH_NAMES[m]}`;
+            return `${d}/${m}`;
+        }
+
+        function formatSmartGreg(isoStr) {
+            const parts = isoStr.split("-").map(n => parseInt(n, 10));
+            if (parts.length < 3) return isoStr;
+            const [y, m, d] = parts;
+            if (d === 1 && m === 1) return `${d}/${m} ${GREG_MONTH_NAMES[m]} ${y}`;
+            if (d === 1) return `${d}/${m} ${GREG_MONTH_NAMES[m]}`;
+            return `${d}/${m}`;
+        }
+
+        function calculateCountdownText(targetIso, baseIso) {
+            const target = new Date(targetIso + "T00:00:00");
+            const base = new Date(baseIso + "T00:00:00");
+            const totalDays = Math.round((target.getTime() - base.getTime()) / (1000 * 60 * 60 * 24));
+            if (totalDays === 0) return "اليوم هو موعد الحدث 🎯";
+
+            const isPast = totalDays < 0;
+            const start = isPast ? target : base;
+            const end = isPast ? base : target;
+            let months = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
+            let days = end.getDate() - start.getDate();
+            if (days < 0) {
+                months -= 1;
+                days += new Date(end.getFullYear(), end.getMonth(), 0).getDate();
+            }
+            const parts = [];
+            if (months > 0) parts.push(months === 1 ? "شهر واحد" : (months === 2 ? "شهران" : (months <= 10 ? `${months} أشهر` : `${months} شهراً`)));
+            if (days > 0) parts.push(days === 1 ? "يوم واحد" : (days === 2 ? "يومان" : (days <= 10 ? `${days} أيام` : `${days} يوماً`)));
+            const durationStr = parts.join(" و ");
+            return isPast ? `مضى عليه ${durationStr}` : `باقي ${durationStr}`;
+        }
+
+        // ==========================================
+        // 4. الحفظ، القوالب، وضع العرض، والتبديل
+        // ==========================================
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed.customEvents) customEvents = parsed.customEvents;
+                    if (typeof parsed.showFinancialBadges === "boolean") showFinancialBadges = parsed.showFinancialBadges;
+                    if (parsed.categoryVisibility) categoryVisibility = { ...categoryVisibility, ...parsed.categoryVisibility };
+                    if (parsed.currentTheme) currentTheme = parsed.currentTheme;
+                    if (parsed.currentRegion && REGIONS[parsed.currentRegion]) currentRegion = parsed.currentRegion;
+                }
+            } catch (e) {
+                console.error("Load error:", e);
+            }
+            setTheme(currentTheme, false);
+            updateFinToggleUI();
+            updateCategoryTogglesUI();
+            updateRegionButtonsUI();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    customEvents, showFinancialBadges, categoryVisibility, currentTheme, currentRegion
+                }));
+            } catch (e) {
+                console.error("Save error:", e);
+            }
+        }
+
+        function setTheme(theme, persist = true) {
+            currentTheme = theme;
+            document.documentElement.setAttribute("data-theme", theme);
+            if (theme === "dark") {
+                document.documentElement.classList.add("dark");
+            } else {
+                document.documentElement.classList.remove("dark");
+            }
+            ["light", "moe", "dark"].forEach(t => {
+                const btn = document.getElementById(`themeBtn_${t}`);
+                if (!btn) return;
+                if (t === theme) {
+                    btn.classList.add("ring-2", "ring-offset-1", "ring-sky-500", "scale-110");
+                } else {
+                    btn.classList.remove("ring-2", "ring-offset-1", "ring-sky-500", "scale-110");
+                }
+            });
+            if (persist) saveState();
+            updateSemesterButtonsUI();
+            updateRegionButtonsUI();
+        }
+
+        function toggleViewMode() {
+            isMobileViewMode = !isMobileViewMode;
+            document.body.classList.toggle("mobile-view-mode", isMobileViewMode);
+            document.getElementById("iconToMobile")?.classList.toggle("hidden", isMobileViewMode);
+            document.getElementById("iconToDesktop")?.classList.toggle("hidden", !isMobileViewMode);
+            showToast(isMobileViewMode ? "تم التبديل إلى وضع الجوال" : "تم التبديل إلى وضع الكمبيوتر");
+            setTimeout(() => {
+                scrollToCurrentWeek(false);
+            }, 300);
+        }
+
+        function switchRegion(regionKey) {
+            if (!REGIONS[regionKey]) return;
+            currentRegion = regionKey;
+            updateRegionButtonsUI();
+            updateSemesterButtonsUI();
+            saveState();
+            renderCalendar();
+            showToast(`تم عرض تقويم: ${REGIONS[regionKey].name}`);
+            setTimeout(() => {
+                scrollToCurrentWeek(false);
+            }, 150);
+        }
+
+        function toggleRegion() {
+            switchRegion(currentRegion === "all" ? "west" : "all");
+        }
+
+        function toggleSemester() {
+            switchSemester(currentSemester === 1 ? 2 : 1);
+        }
+
+        function updateRegionButtonsUI() {
+            const allBtn = document.getElementById("regionAllBtn");
+            const westBtn = document.getElementById("regionWestBtn");
+            if (!allBtn || !westBtn) return;
+
+            const activeStyle = "px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all text-white shadow-xs";
+            const inactiveStyle = currentTheme === "moe"
+                ? "px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all text-white/85 hover:bg-white/15"
+                : "px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700";
+
+            if (currentRegion === "all") {
+                allBtn.className = activeStyle;
+                allBtn.style.backgroundColor = currentTheme === "moe" ? "#c59b27" : "var(--brand-primary)";
+                westBtn.className = inactiveStyle;
+                westBtn.style.backgroundColor = "";
+            } else {
+                westBtn.className = activeStyle;
+                westBtn.style.backgroundColor = currentTheme === "moe" ? "#c59b27" : "var(--brand-primary)";
+                allBtn.className = inactiveStyle;
+                allBtn.style.backgroundColor = "";
+            }
+
+            const regionTag = document.getElementById("regionBannerTag");
+            if (regionTag) regionTag.textContent = REGIONS[currentRegion].name;
+
+            const mobileRegionSelect = document.getElementById("mobileRegionSelect");
+            if (mobileRegionSelect) {
+                mobileRegionSelect.value = currentRegion;
+            }
+        }
+
+        function updateSemesterButtonsUI() {
+            const tab1 = document.getElementById("tabSem1");
+            const tab2 = document.getElementById("tabSem2");
+            const badge1 = document.getElementById("sem1CountBadge");
+            const badge2 = document.getElementById("sem2CountBadge");
+            if (!tab1 || !tab2) return;
+
+            const activeClass = "px-3 py-1 rounded-lg font-extrabold text-[11px] sm:text-xs transition-all flex items-center gap-1 text-white shadow-xs";
+            const inactiveClass = "px-3 py-1 rounded-lg font-extrabold text-[11px] sm:text-xs transition-all flex items-center gap-1 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700";
+
+            if (badge1) badge1.textContent = REGIONS[currentRegion][1].weekCount;
+            if (badge2) badge2.textContent = REGIONS[currentRegion][2].weekCount;
+
+            const mobileSem1Option = document.getElementById("mobileSem1Option");
+            const mobileSem2Option = document.getElementById("mobileSem2Option");
+            if (mobileSem1Option) mobileSem1Option.textContent = `📚 الفصل الأول (${REGIONS[currentRegion][1].weekCount})`;
+            if (mobileSem2Option) mobileSem2Option.textContent = `📚 الفصل الثاني (${REGIONS[currentRegion][2].weekCount})`;
+
+            const mobileSemesterSelect = document.getElementById("mobileSemesterSelect");
+            if (mobileSemesterSelect) {
+                mobileSemesterSelect.value = String(currentSemester);
+            }
+            if (currentSemester === 1) {
+                tab1.className = activeClass;
+                tab1.style.backgroundColor = "var(--brand-primary)";
+                tab2.className = inactiveClass;
+                tab2.style.backgroundColor = "";
+                if (badge1) badge1.className = "text-[10px] px-1.5 py-0.5 rounded-full bg-white/25";
+                if (badge2) badge2.className = "text-[10px] px-1.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700";
+            } else {
+                tab2.className = activeClass;
+                tab2.style.backgroundColor = "var(--brand-primary)";
+                tab1.className = inactiveClass;
+                tab1.style.backgroundColor = "";
+                if (badge2) badge2.className = "text-[10px] px-1.5 py-0.5 rounded-full bg-white/25";
+                if (badge1) badge1.className = "text-[10px] px-1.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700";
+            }
+        }
+
+        function switchSemester(sem) {
+            currentSemester = sem;
+            updateSemesterButtonsUI();
+            renderCalendar();
+        }
+
+        function toggleHideEndedWeeks() {
+            hideEndedWeeks = !hideEndedWeeks;
+            const btn = document.getElementById("hideEndedBtn");
+            const openIcon = document.getElementById("eyeOpenIcon");
+            const closedIcon = document.getElementById("eyeClosedIcon");
+            if (hideEndedWeeks) {
+                btn?.classList.add("bg-red-100", "text-red-700", "border-red-300", "dark:bg-red-950", "dark:text-red-300");
+                openIcon?.classList.add("hidden");
+                closedIcon?.classList.remove("hidden");
+                showToast("تم إخفاء الأسابيع المنتهية");
+            } else {
+                btn?.classList.remove("bg-red-100", "text-red-700", "border-red-300", "dark:bg-red-950", "dark:text-red-300");
+                openIcon?.classList.remove("hidden");
+                closedIcon?.classList.add("hidden");
+                showToast("تم إظهار جميع الأسابيع");
+            }
+            renderCalendar();
+        }
+
+        function toggleMenu() {
+            document.getElementById("optionsDropdown")?.classList.toggle("hidden");
+        }
+
+        function toggleFinancialBadges() {
+            showFinancialBadges = !showFinancialBadges;
+            updateFinToggleUI();
+            saveState();
+            renderCalendar();
+            toggleMenu();
+        }
+
+        function updateFinToggleUI() {
+            const el = document.getElementById("finToggleStatus");
+            if (!el) return;
+            if (showFinancialBadges) {
+                el.textContent = "مفعل";
+                el.className = "text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800";
+            } else {
+                el.textContent = "مخفي";
+                el.className = "text-[10px] px-1.5 py-0.5 rounded bg-slate-200 text-slate-700";
+            }
+        }
+
+        function toggleCategoryVisibility(cat) {
+            categoryVisibility[cat] = !categoryVisibility[cat];
+            updateCategoryTogglesUI();
+            saveState();
+            renderCalendar();
+        }
+
+        function updateCategoryTogglesUI() {
+            Object.keys(categoryVisibility).forEach(cat => {
+                const el = document.getElementById(`catToggle_${cat}`);
+                if (!el) return;
+                if (categoryVisibility[cat]) {
+                    el.textContent = "مفعل";
+                    el.className = "text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800";
+                } else {
+                    el.textContent = "مخفي";
+                    el.className = "text-[10px] px-1.5 py-0.5 rounded bg-slate-200 text-slate-700";
+                }
+            });
+        }
+
+        document.addEventListener("click", (e) => {
+            const dropdown = document.getElementById("optionsDropdown");
+            if (dropdown && !dropdown.classList.contains("hidden")) {
+                if (!e.target.closest("#optionsDropdown") && !e.target.closest("#settingsMenuBtn")) {
+                    dropdown.classList.add("hidden");
+                }
+            }
+        });
+
+        function updateTopTodayBadge() {
+            const badge = document.getElementById("todayBadge");
+            if (!badge) return;
+            const dt = new Date(currentSimDateStr + "T00:00:00");
+            const dayName = ARABIC_DAYS[dt.getDay()];
+
+            let matchedHijri = "";
+            for (const semKey of [1, 2]) {
+                for (const item of REGIONS[currentRegion][semKey].items) {
+                    if (item.type === "week") {
+                        const found = item.days.find(d => d.iso === currentSimDateStr);
+                        if (found) {
+                            matchedHijri = found.hijri.replace(/\s*\/\s*/g, "/") + "هـ";
+                            break;
+                        }
+                    }
+                }
+                if (matchedHijri) break;
+            }
+            if (!matchedHijri) {
+                try {
+                    matchedHijri = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", {
+                        day: "numeric", month: "long", year: "numeric"
+                    }).format(dt);
+                } catch (e) {
+                    matchedHijri = "";
+                }
+            }
+
+            const gregFormatted = `${dt.getDate()}/${dt.getMonth() + 1}/${dt.getFullYear()}م`;
+            badge.innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                <span>${dayName}</span>
+                ${matchedHijri ? `<span class="opacity-40">|</span><span>${matchedHijri}</span>` : ""}
+                <span class="opacity-40">|</span>
+                <span dir="ltr">${gregFormatted}</span>
+            `;
+        }
+
+        function scrollToCurrentWeek(highlight = false) {
+            const target = document.getElementById("currentWeekCard") || document.getElementById(`day_${currentSimDateStr}`);
+            if (!target) {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                return;
+            }
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (highlight) {
+                target.classList.add("flash-highlight");
+                setTimeout(() => target.classList.remove("flash-highlight"), 1500);
+            }
+        }
+
+        function getDayAllEvents(dayObj, respectVisibility = false) {
+            const list = [];
+            if (dayObj.defaultEvent) {
+                const cat = dayObj.defaultEvent.category || "official";
+                if (!respectVisibility || categoryVisibility[cat]) {
+                    list.push({ ...dayObj.defaultEvent, category: cat, isDefault: true });
+                }
+            }
+            if (customEvents[dayObj.iso]) {
+                customEvents[dayObj.iso].forEach((ev, idx) => {
+                    const cat = ev.category || "personal";
+                    if (!respectVisibility || categoryVisibility[cat]) {
+                        list.push({ ...ev, category: cat, isDefault: false, customIndex: idx });
+                    }
+                });
+            }
+            return list;
+        }
+
+        function renderCalendar() {
+            const semData = REGIONS[currentRegion][currentSemester];
+            const grid = document.getElementById("calendarGrid");
+            const bannerTitle = document.getElementById("semesterBannerTitle");
+            const progressText = document.getElementById("semesterProgressText");
+            const progressBar = document.getElementById("semesterProgressBar");
+            const searchQuery = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+
+            if (bannerTitle) bannerTitle.textContent = semData.title;
+            if (!grid) return;
+
+            let totalWeeks = 0;
+            let endedWeeksCount = 0;
+            let currentWeekLabel = "";
+            let html = "";
+
+            semData.items.forEach(item => {
+                if (item.type === "week") {
+                    const startIso = item.days[0].iso;
+                    const thursdayIso = item.days[4] ? item.days[4].iso : item.days[item.days.length - 1].iso;
+                    const endIso = item.days[item.days.length - 1].iso;
+
+                    const isEnded = currentSimDateStr > thursdayIso;
+                    const isCurrent = !isEnded && currentSimDateStr >= startIso && currentSimDateStr <= endIso;
+
+                    totalWeeks++;
+                    if (isEnded) endedWeeksCount++;
+                    if (isCurrent) currentWeekLabel = item.title;
+
+                    if (hideEndedWeeks && isEnded) return;
+
+                    if (searchQuery) {
+                        const matchTitle = item.title.toLowerCase().includes(searchQuery) ||
+                            item.hijriMonth.toLowerCase().includes(searchQuery) ||
+                            item.gregMonth.toLowerCase().includes(searchQuery);
+                        const matchDays = item.days.some(d => {
+                            const evs = getDayAllEvents(d);
+                            return d.day.includes(searchQuery) ||
+                                d.hijri.includes(searchQuery) ||
+                                d.greg.includes(searchQuery) ||
+                                evs.some(e => e.text.toLowerCase().includes(searchQuery));
+                        });
+                        if (!matchTitle && !matchDays) return;
+                    }
+
+                    html += buildWeekCardHtml(item, isEnded, isCurrent);
+                } else if (item.type === "stats") {
+                    if (searchQuery && !item.title.toLowerCase().includes(searchQuery)) return;
+                    html += buildStatsCardHtml(item);
+                }
+            });
+
+            grid.innerHTML = html || `<div class="col-span-full text-center py-8 text-sm font-bold text-slate-500">لا توجد نتائج مطابقة للبحث.</div>`;
+
+            const percent = totalWeeks > 0 ? Math.round((endedWeeksCount / totalWeeks) * 100) : 0;
+            const currentWeekBtn = document.getElementById("currentWeekJumpBtn");
+            if (currentWeekBtn) {
+                currentWeekBtn.classList.toggle("hidden", !currentWeekLabel);
+                currentWeekBtn.title = currentWeekLabel ? `الانتقال إلى ${currentWeekLabel}` : "الأسبوع الحالي";
+            }
+            if (progressText) {
+                const statusPart = currentWeekLabel ? `الحالي: ${currentWeekLabel} • ` : "";
+                progressText.textContent = `${statusPart}المنتهي: ${endedWeeksCount}/${totalWeeks} (${percent}%)`;
+            }
+            if (progressBar) {
+                progressBar.style.width = `${percent}%`;
+            }
+        }
+
+        function buildWeekCardHtml(week, isEnded, isCurrent) {
+            let cardBorder = "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900";
+            let headerStyle = `style="background: linear-gradient(to left, var(--brand-primary), var(--brand-dark));"`;
+            let statusBadge = "";
+            let cardIdAttr = isCurrent ? 'id="currentWeekCard"' : '';
+
+            if (isEnded) {
+                cardBorder = "border-red-500 dark:border-red-600 bg-red-200/80 dark:bg-red-950/75";
+                headerStyle = `style="background: linear-gradient(to left, #991b1b, #7f1d1d);"`;
+                statusBadge = `<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-white/25 font-black">منتهي</span>`;
+            } else if (isCurrent) {
+                cardBorder = "border-emerald-500 dark:border-emerald-600 bg-emerald-50/35 dark:bg-emerald-950/20 ring-2 ring-emerald-500/40";
+                headerStyle = `style="background: linear-gradient(to left, #059669, #0f766e);"`;
+                statusBadge = `<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-white/25 font-black animate-pulse">الحالي</span>`;
+            }
+
+            let html = `
+                <div ${cardIdAttr} class="week-card relative rounded-xl border ${cardBorder} shadow-xs overflow-hidden flex flex-col transition-all hover:shadow-md">
+                    <div ${headerStyle} class="text-white px-2 py-1 flex items-center justify-between gap-1">
+                        <div class="flex items-center gap-1 min-w-0">
+                            <span class="px-1.5 py-0.5 rounded-md bg-black/25 text-[10px] font-black shrink-0">${week.badge}</span>
+                            <h3 class="text-[11px] font-black truncate">${week.title}</h3>
+                        </div>
+                        ${statusBadge}
+                    </div>
+                    <div class="px-2 py-0.5 bg-slate-100/90 dark:bg-slate-800/90 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between text-[9px] font-bold text-slate-600 dark:text-slate-300">
+                        <span>${week.hijriMonth}</span>
+                        <span dir="ltr">${week.gregMonth}</span>
+                    </div>
+                    <div class="divide-y divide-slate-200/80 dark:divide-slate-700/80 flex-1 flex flex-col justify-between">
+            `;
+
+            week.days.forEach(d => {
+                const isToday = d.iso === currentSimDateStr;
+                const rowPadding = d.isWeekend ? "py-0.5 px-1.5" : "py-1 px-1.5";
+                let rowHighlight = "";
+
+                if (isToday) {
+                    rowHighlight = "today-glow-row";
+                } else if (isEnded) {
+                    rowHighlight = d.isWeekend
+                        ? "bg-red-300/65 dark:bg-red-900/65 hover:bg-red-300/90"
+                        : "bg-red-200/50 dark:bg-red-950/45 hover:bg-red-200/80";
+                } else if (d.isWeekend) {
+                    rowHighlight = "bg-amber-50/90 dark:bg-amber-950/30 hover:bg-amber-100/80";
+                } else {
+                    rowHighlight = "hover:bg-slate-50 dark:hover:bg-slate-800/70";
+                }
+
+                const hijriText = formatSmartHijri(d.hijri);
+                const gregText = formatSmartGreg(d.iso);
+                const events = getDayAllEvents(d, true);
+                const finEntries = showFinancialBadges ? (FINANCIAL_MAP[d.iso] || []) : [];
+
+                let centerBadgesHtml = "";
+                events.forEach(ev => {
+                    const catCfg = CATEGORY_CONFIG[ev.category] || CATEGORY_CONFIG.personal;
+                    const isNationalOrFounding = ev.text.includes("اليوم الوطني") || ev.text.includes("يوم التأسيس");
+                    const badgeStyle = isNationalOrFounding
+                        ? "bg-emerald-100 text-emerald-900 border-emerald-400 dark:bg-emerald-900/70 dark:text-emerald-100 dark:border-emerald-600"
+                        : catCfg.style;
+                    centerBadgesHtml += `
+                        <div class="w-full text-center px-1 py-0.5 rounded border text-[10px] font-black leading-none truncate ${badgeStyle}" title="${ev.text} (${catCfg.label})">
+                            ${ev.text}
+                        </div>
+                    `;
+                });
+                finEntries.forEach(fin => {
+                    if (fin.type === "salary") {
+                        centerBadgesHtml += `
+                            <div class="w-full text-center px-1 py-0.5 rounded border border-teal-300 dark:border-teal-700 bg-teal-100/90 dark:bg-teal-900/70 text-teal-950 dark:text-teal-100 text-[9px] font-black leading-none truncate">
+                                💰 الراتب
+                            </div>
+                        `;
+                    } else if (fin.type === "citizen" && categoryVisibility.holiday) {
+                        centerBadgesHtml += `
+                            <div class="w-full text-center px-1 py-0.5 rounded border border-indigo-300 dark:border-indigo-700 bg-indigo-100/90 dark:bg-indigo-900/70 text-indigo-950 dark:text-indigo-100 text-[9px] font-black leading-none truncate">
+                                🏦 المواطن
+                            </div>
+                        `;
+                    }
+                });
+
+                html += `
+                    <div id="day_${d.iso}" onclick="openDayModal('${d.iso}', '${d.day}', '${d.hijri}', '${d.greg}')" class="${rowPadding} cursor-pointer transition-colors ${rowHighlight}">
+                        <div class="flex items-center justify-between gap-1 ${d.isWeekend ? 'text-[9.5px]' : 'text-[10.5px]'}">
+                            <div class="flex items-center gap-1 shrink-0">
+                                <span class="font-extrabold ${isToday ? 'text-emerald-950 dark:text-emerald-200' : (d.isWeekend ? 'text-amber-800 dark:text-amber-300' : 'text-slate-700 dark:text-slate-200')}">${d.day}</span>
+                                <span class="font-black ${isToday ? 'text-emerald-900 dark:text-emerald-300' : ''}" style="${!isToday ? 'color: var(--brand-primary);' : ''}">${hijriText}</span>
+                            </div>
+                            <div class="flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5">
+                                ${centerBadgesHtml || (isToday ? `<span class="text-[9px] font-black text-emerald-900 dark:text-emerald-100 bg-emerald-200/80 dark:bg-emerald-900/80 px-1.5 py-0.5 rounded-full leading-none">اليوم</span>` : "")}
+                            </div>
+                            <div class="shrink-0 font-extrabold ${isToday ? 'text-emerald-950 dark:text-emerald-200' : 'text-slate-600 dark:text-slate-300'}" dir="ltr">
+                                ${gregText}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div></div>`;
+            return html;
+        }
+
+        function buildStatsCardHtml(stats) {
+            const endDt = new Date(stats.endDateIso + "T00:00:00");
+            const simDt = new Date(currentSimDateStr + "T00:00:00");
+            const diffDays = Math.round((endDt.getTime() - simDt.getTime()) / (1000 * 60 * 60 * 24));
+            const remainingLabel = diffDays > 0 ? `${diffDays} يوم` : (diffDays === 0 ? "اليوم 🎉" : "انتهى");
+
+            let remainingHolidaysCount = 0;
+            if (Array.isArray(stats.holidays)) {
+                remainingHolidaysCount = stats.holidays.filter(h => currentSimDateStr <= h.endDate).length;
+            }
+            const remainingHolidaysText = remainingHolidaysCount === 0
+                ? "لا توجد"
+                : (remainingHolidaysCount === 1 ? "إجازة واحدة" : (remainingHolidaysCount === 2 ? "إجازتان" : `${remainingHolidaysCount} إجازات`));
+
+            const rowsHtml = stats.rows.map(r => {
+                if (r.isDynamicHoliday) {
+                    return `
+                    <button type="button" onclick="openHolidaysModal('${stats.id}')" title="اضغط لعرض تفاصيل الإجازات" class="w-full px-2 py-1 flex items-center justify-between gap-1 text-[10px] bg-indigo-100/90 hover:bg-indigo-200/80 dark:bg-indigo-900/50 dark:hover:bg-indigo-800/70 rounded-lg border border-indigo-300/80 dark:border-indigo-700 cursor-pointer transition active:scale-[0.98]">
+                        <span class="font-bold text-indigo-900 dark:text-indigo-100 truncate">🌴 ${r.label}</span>
+                        <span class="font-black text-indigo-950 dark:text-white shrink-0 underline decoration-dotted">${remainingHolidaysText}</span>
+                    </button>
+                `;
+                }
+                return `
+                <div class="px-2 py-1 flex items-center justify-between gap-1 text-[10px] bg-indigo-50/70 dark:bg-indigo-950/40 rounded-lg border border-indigo-200/60 dark:border-indigo-800/60">
+                    <span class="font-bold text-indigo-900 dark:text-indigo-200 truncate">${r.label}</span>
+                    <span class="font-black text-indigo-950 dark:text-white shrink-0">${r.value}</span>
+                </div>
+            `;
+            }).join("");
+
+            return `
+                <div class="week-card rounded-xl border-2 border-indigo-500/70 dark:border-indigo-600/70 bg-white dark:bg-slate-900 shadow-xs overflow-hidden flex flex-col">
+                    <div class="text-white px-2 py-1 flex items-center justify-between" style="background: linear-gradient(to left, #4f46e5, #6d28d9);">
+                        <h3 class="text-[11px] font-black flex items-center gap-1 truncate">
+                            <span>📊</span>
+                            <span>${stats.title}</span>
+                        </h3>
+                    </div>
+                    <div class="p-1.5 flex flex-col gap-1 flex-1 justify-between">
+                        <div class="px-2 py-1.5 rounded-lg bg-gradient-to-l from-indigo-600 to-purple-600 text-white flex items-center justify-between text-[10px] font-black shadow-xs">
+                            <span class="truncate">⏳ ${stats.holidayLabel}</span>
+                            <span class="px-1.5 py-0.5 rounded bg-white/20 shrink-0">${remainingLabel}</span>
+                        </div>
+                        <div class="grid grid-cols-1 gap-1">
+                            ${rowsHtml}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openHolidaysModal(statsId) {
+            const semData = REGIONS[currentRegion][currentSemester];
+            const stats = semData.items.find(i => i.type === "stats" && i.id === statsId);
+            if (!stats || !Array.isArray(stats.holidays)) return;
+
+            document.getElementById("holidaysModalTitle").textContent = `إجازات ${semData.title}`;
+            document.getElementById("holidaysModalSubtitle").textContent = REGIONS[currentRegion].name;
+
+            const listEl = document.getElementById("holidaysModalList");
+            listEl.innerHTML = stats.holidays.map(h => {
+                const isEnded = currentSimDateStr > h.endDate;
+                const statusBadge = isEnded
+                    ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-red-100 text-red-700 dark:bg-red-900/60 dark:text-red-200 font-black">منتهية</span>`
+                    : `<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-200 font-black">قادمة / متبقية</span>`;
+                const cardStyle = isEnded
+                    ? "bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 opacity-75"
+                    : "bg-indigo-50/70 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800";
+
+                return `
+                    <div class="p-3 rounded-xl border ${cardStyle} space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-black text-slate-900 dark:text-white">🌴 ${h.name}</span>
+                            ${statusBadge}
+                        </div>
+                        <div class="text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                            <div>📅 التاريخ: ${h.dateText}</div>
+                            <div>⏱️ المدة: <span class="text-indigo-700 dark:text-indigo-300 font-black">${h.duration}</span></div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            document.getElementById("holidaysModal")?.classList.remove("hidden");
+        }
+
+        function closeHolidaysModal() {
+            document.getElementById("holidaysModal")?.classList.add("hidden");
+        }
+
+        // ==========================================
+        // 5. النافذة التفاعلية وإدارة الأحداث
+        // ==========================================
+        function findDayDataByIso(iso) {
+            for (const semKey of [1, 2]) {
+                for (const item of REGIONS[currentRegion][semKey].items) {
+                    if (item.type === "week") {
+                        const found = item.days.find(d => d.iso === iso);
+                        if (found) return { sem: semKey, week: item, dayObj: found };
+                    }
+                }
+            }
+            return null;
+        }
+
+        function openDayModal(iso, dayName, hijriStr, gregStr) {
+            activeModalIso = iso;
+            editingEventIndex = null;
+
+            document.getElementById("modalDayTitle").textContent = `يوم ${dayName}`;
+            document.getElementById("modalDateSubtitle").textContent = `${hijriStr}هـ  |  ${iso}`;
+            document.getElementById("countdownValue").textContent = calculateCountdownText(iso, currentSimDateStr);
+
+            const finBox = document.getElementById("modalFinancialInfo");
+            const fins = FINANCIAL_MAP[iso] || [];
+            if (fins.length > 0) {
+                finBox.classList.remove("hidden");
+                finBox.innerHTML = fins.map(f => f.type === "salary"
+                    ? `<div class="p-2 rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-xs font-black text-teal-900 dark:text-teal-200">💰 موعد صرف الراتب الشهري</div>`
+                    : `<div class="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-xs font-black text-indigo-900 dark:text-indigo-200">🏦 موعد إيداع حساب المواطن</div>`
+                ).join("");
+            } else {
+                finBox.classList.add("hidden");
+                finBox.innerHTML = "";
+            }
+
+            document.getElementById("modalEventInput").value = "";
+            document.getElementById("modalEventCategory").value = "holiday";
+            document.getElementById("formModeLabel").textContent = "إضافة حدث أو ملاحظة جديدة:";
+            document.getElementById("cancelEditBtn").classList.add("hidden");
+
+            renderModalEventsList();
+            document.getElementById("eventModal")?.classList.remove("hidden");
+        }
+
+        function closeModal() {
+            document.getElementById("eventModal")?.classList.add("hidden");
+            activeModalIso = null;
+            editingEventIndex = null;
+        }
+
+        function renderModalEventsList() {
+            const listEl = document.getElementById("modalEventsList");
+            if (!listEl || !activeModalIso) return;
+
+            const found = findDayDataByIso(activeModalIso);
+            const events = found ? getDayAllEvents(found.dayObj, false) : (customEvents[activeModalIso] || []);
+
+            if (events.length === 0) {
+                listEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-2 bg-slate-50 dark:bg-slate-800/50 rounded-xl">لا توجد أحداث مسجلة في هذا اليوم</div>`;
+                return;
+            }
+
+            listEl.innerHTML = events.map(ev => {
+                const catCfg = CATEGORY_CONFIG[ev.category] || CATEGORY_CONFIG.personal;
+                if (ev.isDefault) {
+                    return `
+                        <div class="p-2 rounded-xl border ${catCfg.style} flex items-center justify-between text-xs font-black">
+                            <span>${ev.text}</span>
+                            <span class="text-[10px] opacity-80 bg-white/50 dark:bg-black/20 px-1.5 py-0.5 rounded">${catCfg.label}</span>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="p-2 rounded-xl border ${catCfg.style} flex items-center justify-between gap-2 text-xs font-black">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-[10px] opacity-80 bg-white/50 dark:bg-black/20 px-1.5 py-0.5 rounded shrink-0">${catCfg.label}</span>
+                            <span class="truncate">${ev.text}</span>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="startEditEvent(${ev.customIndex})" class="px-2 py-0.5 rounded bg-white/70 dark:bg-black/30 hover:bg-white text-[10px] font-bold">تعديل</button>
+                            <button type="button" onclick="deleteCustomEvent(${ev.customIndex})" class="px-2 py-0.5 rounded bg-red-600 text-white hover:bg-red-700 text-[10px] font-bold">حذف</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function startEditEvent(idx) {
+            if (!activeModalIso || !customEvents[activeModalIso]?.[idx]) return;
+            const ev = customEvents[activeModalIso][idx];
+            editingEventIndex = idx;
+            document.getElementById("modalEventInput").value = ev.text;
+            document.getElementById("modalEventCategory").value = ev.category || "personal";
+            document.getElementById("formModeLabel").textContent = "تعديل الحدث المحدد:";
+            document.getElementById("cancelEditBtn").classList.remove("hidden");
+        }
+
+        function cancelEditMode() {
+            editingEventIndex = null;
+            document.getElementById("modalEventInput").value = "";
+            document.getElementById("modalEventCategory").value = "holiday";
+            document.getElementById("formModeLabel").textContent = "إضافة حدث أو ملاحظة جديدة:";
+            document.getElementById("cancelEditBtn").classList.add("hidden");
+        }
+
+        function saveModalEvent(e) {
+            e.preventDefault();
+            if (!activeModalIso) return;
+            const text = document.getElementById("modalEventInput").value.trim();
+            const category = document.getElementById("modalEventCategory").value;
+            if (!text) return;
+
+            if (!customEvents[activeModalIso]) customEvents[activeModalIso] = [];
+            if (editingEventIndex !== null && customEvents[activeModalIso][editingEventIndex]) {
+                customEvents[activeModalIso][editingEventIndex] = { text, category };
+                showToast("تم تعديل الحدث بنجاح");
+            } else {
+                customEvents[activeModalIso].push({ text, category });
+                showToast("تمت إضافة الحدث بنجاح");
+            }
+
+            saveState();
+            cancelEditMode();
+            renderModalEventsList();
+            renderCalendar();
+        }
+
+        function deleteCustomEvent(idx) {
+            if (!activeModalIso || !customEvents[activeModalIso]) return;
+            customEvents[activeModalIso].splice(idx, 1);
+            if (customEvents[activeModalIso].length === 0) delete customEvents[activeModalIso];
+            saveState();
+            cancelEditMode();
+            renderModalEventsList();
+            renderCalendar();
+            showToast("تم حذف الحدث");
+        }
+
+        function addQuickEventByDate(e) {
+            e.preventDefault();
+            const dateVal = document.getElementById("quickEventDate").value;
+            const titleVal = document.getElementById("quickEventTitle").value.trim();
+            const categoryVal = document.getElementById("quickEventCategory").value;
+            if (!dateVal || !titleVal) return;
+
+            const found = findDayDataByIso(dateVal);
+            if (!found) {
+                showToast("التاريخ المختار يقع خلال إجازة أو خارج أيام الأسابيع");
+                return;
+            }
+
+            if (!customEvents[dateVal]) customEvents[dateVal] = [];
+            customEvents[dateVal].push({ text: titleVal, category: categoryVal });
+            saveState();
+            document.getElementById("quickEventTitle").value = "";
+
+            if (currentSemester !== found.sem) {
+                switchSemester(found.sem);
+            } else {
+                renderCalendar();
+            }
+
+            showToast(`تمت إضافة "${titleVal}" في ${found.dayObj.day}`);
+            setTimeout(() => {
+                const rowEl = document.getElementById(`day_${dateVal}`);
+                if (rowEl) {
+                    rowEl.scrollIntoView({ behavior: "smooth", block: "center" });
+                    rowEl.classList.add("flash-highlight");
+                    setTimeout(() => rowEl.classList.remove("flash-highlight"), 1500);
+                }
+            }, 150);
+        }
+
+        // ==========================================
+        // 6. حذف الأحداث المضافة
+        // ==========================================
+        function deleteAllCustomEvents() {
+            toggleMenu();
+            const count = Object.values(customEvents).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
+            if (count === 0) {
+                showToast("لا توجد أحداث مضافة لحذفها");
+                return;
+            }
+            if (!confirm(`هل أنت متأكد من حذف جميع الأحداث التي أضفتها (${count} حدث)؟ لن تتأثر الأحداث الافتراضية.`)) {
+                return;
+            }
+            customEvents = {};
+            saveState();
+            renderCalendar();
+            showToast("تم حذف جميع الأحداث المضافة");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toastMessage");
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove("hidden");
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 2600);
+        }
+
+        // ==========================================
+        // 7. التهيئة عند فتح الصفحة
+        // ==========================================
+        window.addEventListener("DOMContentLoaded", () => {
+            loadState();
+            currentSemester = currentSimDateStr >= "2027-01-17" ? 2 : 1;
+            updateTopTodayBadge();
+            updateSemesterButtonsUI();
+            renderCalendar();
+        });
+    </script>
+</body>
+</html>
